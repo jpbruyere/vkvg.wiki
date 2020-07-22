@@ -14,7 +14,7 @@ This architecture allows drawing while the gpu is working.
 The path array holds the subpath topology to pass to the draw commands (fill, stroke).
 While the point array is a list of 2d coordinates, the path array hold the points count of each subpath. The array is composed of 32 bit integers with only **30**  coding bits, the remaining 2 bits are use for additional information's on the path topology.
 
-The most significant bit of the subpath lenth is the Close/open state. If the subpath contains at least one curve, the second most significant bit is set to one (PATH_HAS_CURVES bit), and the whole subpath is segmented. Each segment length follow the subpath total count with the most significant bit set for curved segment, and unset for straight ones. This differentiation is requested for line joins which may occurs only between straight segments. Inside curves, no line joins may be emitted.
+The most significant bit of the subpath lenth is the Close/open state. If the subpath contains at least one curve, the second most significant bit is set to one (PATH_HAS_CURVES bit), and the whole subpath is segmented. Each segment length follows the subpath total count with the most significant bit set for curved segment, and unset for straight ones. This differentiation is requested for line joins which may occur only between straight segments. Inside curves, no line joins may be emitted.
 
 ![pathes](pathes.png  "pathes")
 
